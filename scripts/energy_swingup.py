@@ -38,4 +38,8 @@ plt.plot(theta, omega)
 plt.figure()
 plt.plot(eps, omega)
 
+plt.figure()
+plt.plot(eps)
+plt.plot(np.sign(omega))
+
 plt.show()
