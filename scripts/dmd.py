@@ -36,8 +36,9 @@ seed = 42
 num_steps = 150
 num_trajectories = 50
 env = gym.make("Pendulum-v1", render_mode="rgb_array", g=g)
+obs, info = env.reset(seed=seed)
 trajectories = sim.build_dmd_trajectories(
-    env, num_steps=num_steps, num_trajectories=num_trajectories, seed=seed
+    env, num_steps=num_steps, num_trajectories=num_trajectories
 )
 X, Xp = sim.build_dmd_xxp(trajectories)
 A = Xp @ np.linalg.pinv(X)
@@ -57,7 +58,6 @@ env, t_exact, _ = sim.run(
     env,
     num_steps=num_steps,
     initial_state=(theta, 0),
-    seed=seed,
 )
 t_exact = np.array(t_exact)
 print(coeffs)

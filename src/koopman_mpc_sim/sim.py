@@ -18,9 +18,8 @@ def run(
     env: gym.Env,
     num_steps: int = 200,
     initial_state: tuple = None,
-    seed: int | None = None,
 ):
-    obs, info = env.reset(seed=seed)
+    obs, info = env.reset()
     if initial_state:
         theta, theta_dot = initial_state
         env, obs = set_state(env, theta, theta_dot)
@@ -38,13 +37,10 @@ def build_dmd_trajectories(
     env: gym.Env,
     num_steps: int = 50,
     num_trajectories: int = 50,
-    seed: int | None = None,
 ) -> np.ndarray:
     trajectories = []
     for _ in tqdm(range(num_trajectories), total=num_trajectories):
-        env, observations, _ = run(
-            lambda step, obs: 0, env, num_steps=num_steps, seed=seed
-        )
+        env, observations, _ = run(lambda step, obs: 0, env, num_steps=num_steps)
         trajectories.append(np.array(observations))
     return np.array(trajectories)
 
