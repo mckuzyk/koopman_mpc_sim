@@ -1,3 +1,16 @@
+"""
+Pendulum swing-up performed by a two phase process:
+1. Energy pumping: apply a fixed torque in the direction of omega. This drives
+the pendulum to larger amplitudes.
+2. Once the pendulum is close to vertical, switch to LQR to drive precisely to
+vertical.
+
+For details on LQR, see chapter 8 from Brunton & Kutz
+(https://databookuw.com/databook.pdf). Specifically, the controller implemented
+here is solving equation 8.46 and using it in 8.45 to compute the applied
+torque.
+"""
+
 import numpy as np
 import gymnasium as gym
 import matplotlib.pyplot as plt
