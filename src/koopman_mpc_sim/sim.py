@@ -18,7 +18,7 @@ def run(
     num_steps: int = 200,
     initial_state: tuple = None,
 ):
-    obs, info = env.reset()
+    obs, info = env.reset(seed=seed)
     if initial_state:
         theta, theta_dot = initial_state
         env, obs = set_state(env, theta, theta_dot)
